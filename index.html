@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b16">
+<meta name="description" content="KOL9 ARCADE - منصة ألعاب مجانية وتحديات ونقاط">
+<title>KOL9 ARCADE | منصة الألعاب</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+:root{--bg:#080b16;--panel:#11182a;--panel2:#17213a;--gold:#ffc857;--blue:#637bff;--text:#f4f6ff;--muted:#929bb3;--green:#38d9a9;--red:#ff5574}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#26346a 0%,#080b16 55%);color:var(--text);font-family:Cairo,sans-serif;min-height:100vh}
+button,input{font:inherit}
+button{cursor:pointer;border:0}
+header{position:sticky;top:0;z-index:5;background:#090d1ceF;backdrop-filter:blur(15px);border-bottom:1px solid #ffffff12;padding:12px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:22px;font-weight:900;color:var(--gold);letter-spacing:1px}
+.logo span{color:white}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button,.secondary{background:#ffffff0c;color:#dce2ff;padding:9px 14px;border-radius:12px}
+nav button:hover,.secondary:hover{background:#637bff30}
+main{max-width:1150px;margin:auto;padding:25px 16px 60px}
+.hero{background:linear-gradient(120deg,#192b55,#35245b 65%,#14294a);border:1px solid #ffffff18;border-radius:24px;padding:30px;position:relative;overflow:hidden}
+.hero:after{content:'✦';position:absolute;font-size:180px;left:25px;top:-50px;color:#ffffff0b}
+.hero h1{font-size:clamp(28px,5vw,48px);margin:0 0 8px;font-weight:900}
+.hero h1 b{color:var(--gold)}
+.hero p{color:#d1d7ee;max-width:550px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.stat,.card,.game-panel{background:var(--panel);border:1px solid #ffffff12;border-radius:18px;padding:17px}
+.stat small{color:var(--muted)}
+.stat strong{display:block;font-size:24px;color:var(--gold)}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:28px 0 13px}
+.section-title h2{margin:0;font-size:21px}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.game-card{background:linear-gradient(145deg,#17213a,#101626);border:1px solid #ffffff14;border-radius:19px;padding:20px;transition:.2s}
+.game-card:hover{transform:translateY(-4px);border-color:#637bff88}
+.game-icon{font-size:38px}
+.game-card h3{margin:8px 0 2px}
+.game-card p{font-size:13px;color:var(--muted);min-height:40px}
+.primary{background:linear-gradient(100deg,#637bff,#845dff);color:white;padding:11px 18px;border-radius:12px;font-weight:800}
+.primary:hover{filter:brightness(1.15)}
+.gold{background:linear-gradient(100deg,#ffc857,#e99c32);color:#17120a}
+.page{display:none}
+.page.active{display:block}
+.game-panel{margin-top:18px;text-align:center;padding:25px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(75px,125px));justify-content:center;gap:12px;margin:24px auto}
+.play-card{height:145px;border-radius:16px;background:linear-gradient(145deg,#293d75,#17264b);border:2px solid #5269bd;color:white;font-size:36px;font-weight:900;box-shadow:0 7px 20px #0005;transition:.2s}
+.play-card:hover{transform:translateY(-4px)}
+.play-card.revealed{background:#202b40;border-color:#ffffff30}
+.play-card.win{background:#155c48;border-color:var(--green)}
+.play-card.lose{background:#64273a;border-color:var(--red)}
+.message{min-height:32px;color:var(--gold);font-weight:800}
+input{width:100%;background:#080d1b;border:1px solid #ffffff22;color:white;padding:13px;border-radius:12px;margin:7px 0;outline:none}
+input:focus{border-color:var(--blue)}
+.auth{max-width:420px;margin:30px auto}
+.auth button{margin-top:8px}
+.memory-grid{display:grid;grid-template-columns:repeat(4,65px);gap:9px;justify-content:center;margin:20px}
+.memory-grid button{height:65px;background:#28375c;border-radius:12px;font-size:25px;color:white}
+.memory-grid button.open{background:#394e81}
+.leader-row{display:flex;justify-content:space-between;padding:13px;border-bottom:1px solid #ffffff12}
+footer{text-align:center;color:var(--muted);padding:30px 10px;font-size:12px}
+.hidden{display:none!important}
+.badge{color:var(--green);font-size:12px}
+@media(max-width:600px){header{padding:10px;flex-wrap:wrap}.logo{font-size:18px}nav{width:100%;justify-content:center}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:19px}.hero{padding:23px}.play-card{height:115px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">KOL9 <span>ARCADE</span></div>
+<nav>
+<button onclick="showPage('home')">الرئيسية</button>
+<button onclick="showPage('games')">الألعاب</button>
+<button onclick="showPage('leaderboard')">المتصدرون</button>
+<button onclick="showPage('account')">حسابي</button>
+</nav>
+</header>
+<main>
+<section id="home" class="page active">
+<div class="hero">
+<div class="badge">✦ FREE GAMING PLATFORM</div>
+<h1>مرحباً بك في <b>KOL9</b></h1>
+<h2>العب. تحدَّ نفسك. اجمع النقاط.</h2>
+<p>منصة ألعاب مجانية تجمع التحديات والذكاء وسرعة البديهة في مكان واحد. لا توجد مراهنات أو أموال حقيقية.</p>
+<button class="primary gold" onclick="showPage('games')">ابدأ اللعب الآن ←</button>
+</div>
+<div class="stats">
+<div class="stat"><small>رصيد النقاط</small><strong id="points">0</strong></div>
+<div class="stat"><small>الألعاب المكتملة</small><strong id="played">0</strong></div>
+<div class="stat"><small>المستوى</small><strong id="level">1</strong></div>
+</div>
+<div class="section-title"><h2>🔥 ألعاب مميزة</h2><button class="secondary" onclick="showPage('games')">عرض الكل</button></div>
+<div class="games" id="featured"></div>
+</section>
+
+<section id="games" class="page">
+<div class="section-title"><h2>🎮 مكتبة الألعاب</h2></div>
+<div class="games" id="allgames"></div>
+</section>
+
+<section id="play" class="page">
+<button class="secondary" onclick="showPage('games')">← رجوع للألعاب</button>
+<div class="game-panel">
+<h2 id="gameTitle">اللعبة</h2>
+<p id="gameDesc" style="color:var(--muted)"></p>
+<div id="gameArea"></div>
+<div class="message" id="message"></div>
+</div>
+</section>
+
+<section id="leaderboard" class="page">
+<div class="game-panel">
+<h2>🏆 لوحة المتصدرين</h2>
+<p style="color:var(--muted)">أفضل النتائج المسجلة على هذا الجهاز والمتصفح.</p>
+<div id="leaders"></div>
+</div>
+</section>
+
+<section id="account" class="page">
+<div class="auth game-panel" id="authBox">
+<h2>👤 حساب KOL9</h2>
+<div id="authForms">
+<h3>تسجيل الدخول</h3>
+<input id="loginUser" placeholder="اسم المستخدم">
+<input id="loginPass" type="password" placeholder="كلمة المرور">
+<button class="primary" style="width:100%" onclick="login()">دخول</button>
+<hr style="border-color:#ffffff18;margin:20px 0">
+<h3>إنشاء حساب جديد</h3>
+<input id="regUser" placeholder="اسم المستخدم (3 أحرف على الأقل)">
+<input id="regPass" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)">
+<button class="primary gold" style="width:100%" onclick="register()">إنشاء حساب</button>
+</div>
+<div id="loggedBox" class="hidden">
+<h2 id="welcomeUser"></h2>
+<p>رصيدك: <b id="accountPoints" style="color:var(--gold)">0</b> نقطة</p>
+<button class="secondary" onclick="logout()">تسجيل الخروج</button>
+</div>
+</div>
+</section>
+</main>
+<footer>KOL9 ARCADE © 2026 — ألعاب مجانية للترفيه والتحدي فقط.</footer>
+<script>
+const games=[
+{id:'bomb',name:'الذهب والقنبلة',icon:'💣',desc:'اختر بطاقة الذهب وتجنب القنبلة من بين 6 بطاقات.',reward:20},
+{id:'memory',name:'تحدي الذاكرة',icon:'🧠',desc:'اعثر على أزواج الرموز المتشابهة.',reward:15},
+{id:'number',name:'تخمين الرقم',icon:'🔢',desc:'اكتشف الرقم السري بأقل عدد من المحاولات.',reward:15},
+{id:'reaction',name:'سرعة التفاعل',icon:'⚡',desc:'اختبر سرعة استجابتك للإشارة.',reward:10},
+{id:'xo',name:'إكس أو',icon:'❌',desc:'العب ضد الكمبيوتر في لعبة XO.',reward:10},
+{id:'color',name:'تحدي الألوان',icon:'🎨',desc:'اختر اللون المطابق للون المطلوب.',reward:10}
+];
+const DB='kol9_arcade_users_v1',SESSION='kol9_arcade_session';
+let users=JSON.parse(localStorage.getItem(DB)||'{}');
+let current=localStorage.getItem(SESSION);
+let timers=[];
+function save(){localStorage.setItem(DB,JSON.stringify(users))}
+function user(){return current&&users[current]?users[current]:null}
+function update(){
+let u=user();document.getElementById('points').textContent=u?u.points:0;
+document.getElementById('played').textContent=u?u.played:0;
+document.getElementById('level').textContent=u?Math.floor(u.points/100)+1:1;
+document.getElementById('accountPoints').textContent=u?u.points:0;
+document.getElementById('authForms').classList.toggle('hidden',!!u);
+document.getElementById('loggedBox').classList.toggle('hidden',!u);
+if(u)document.getElementById('welcomeUser').textContent='أهلاً '+current;
+}
+function showPage(id){
+timers.forEach(clearTimeout);timers=[];
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+if(id==='leaderboard')renderLeaders();update();
+}
+function renderCards(){
+let html=games.map(g=>`<div class="game-card"><div class="game-icon">${g.icon}</div><h3>${g.name}</h3><p>${g.desc}</p><button class="primary" onclick="startGame('${g.id}')">العب الآن</button></div>`).join('');
+document.getElementById('featured').innerHTML=html.slice(0,html.length);
+document.getElementById('allgames').innerHTML=html;
+}
+function renderLeaders(){
+let arr=Object.entries(users).sort((a,b)=>b[1].points-a[1].points).slice(0,20);
+document.getElementById('leaders').innerHTML=arr.length?arr.map((x,i)=>`<div class="leader-row"><span>${i+1}. ${safe(x[0])}</span><b>${x[1].points} نقطة</b></div>`).join(''):'لا توجد نتائج بعد.';
+}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function hash(s){
+let data=new TextEncoder().encode(s);
+let h=await crypto.subtle.digest('SHA-256',data);
+return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+async function register(){
+let n=document.getElementById('regUser').value.trim(),p=document.getElementById('regPass').value;
+if(!/^[a-zA-Z0-9_]{3,18}$/.test(n))return alert('استخدم 3 إلى 18 حرفاً أو رقماً أو _');
+if(p.length<6)return alert('كلمة المرور يجب ألا تقل عن 6 أحرف');
+if(users[n])return alert('اسم المستخدم موجود بالفعل');
+users[n]={password:await hash(p),points:0,played:0};save();current=n;localStorage.setItem(SESSION,n);update();alert('تم إنشاء الحساب محلياً بنجاح');
+}
+async function login(){
+let n=document.getElementById('loginUser').value.trim(),p=document.getElementById('loginPass').value;
+if(!users[n]||users[n].password!==await hash(p))return alert('اسم المستخدم أو كلمة المرور غير صحيحة');
+current=n;localStorage.setItem(SESSION,n);update();alert('تم تسجيل الدخول');
+}
+function logout(){current=null;localStorage.removeItem(SESSION);update()}
+function finish(points,msg){
+let u=user();if(!u){document.getElementById('message').textContent='سجل الدخول أولاً لحفظ نقاطك.';return}
+u.points+=points;u.played++;save();update();
+document.getElementById('message').textContent=msg+' +'+points+' نقطة 🎉';
+}
+function startGame(id){
+showPage('play');let g=games.find(x=>x.id===id);
+document.getElementById('gameTitle').textContent=g.icon+' '+g.name;
+document.getElementById('gameDesc').textContent=g.desc;
+document.getElementById('message').textContent='';
+let a=document.getElementById('gameArea');a.innerHTML='';
+if(id==='bomb')bomb(a);
+if(id==='memory')memory(a);
+if(id==='number')numberGame(a);
+if(id==='reaction')reaction(a);
+if(id==='xo')xo(a);
+if(id==='color')colorGame(a);
+}
+function bomb(a){
+let bombIndex=Math.floor(Math.random()*6),done=false;
+a.innerHTML='<p>اختر بطاقة واحدة من البطاقات الست. يوجد ذهب واحد وقنبلة واحدة.</p><div class="cards">'+Array.from({length:6},(_,i)=>`<button class="play-card" id="bc${i}" onclick="pickCard(${i})">?</button>`).join('')+'</div><p>الهدف: العثور على الذهب!</p>';
+window.pickCard=i=>{
+if(done)return;done=true;
+for(let j=0;j<6;j++){
+let b=document.getElementById('bc'+j);
+b.textContent=j===bombIndex?'💣':j===((bombIndex+3)%6)?'💎':'🃏';
+b.classList.add('revealed');
+if(j===bombIndex)b.classList.add('lose');
+if(j===i&&j!==bombIndex)b.classList.add('win');
+}
+if(i===bombIndex)document.getElementById('message').textContent='انفجرت القنبلة! حاول مرة أخرى.';
+else finish(20,'عثرْت على الذهب! أحسنت');
+};
+}
+function memory(a){
+let icons=['🍎','🍋','🍇','🍒','⭐','🚀','💎','🎯'];
+let deck=[...icons,...icons].sort(()=>Math.random()-.5),opened=[],matched=0,lock=false;
+a.innerHTML='<p>اكشف بطاقتين متشابهتين لإكمال اللعبة.</p><div class="memory-grid">'+deck.map((v,i)=>`<button id="m${i}" onclick="flip(${i})">?</button>`).join('')+'</div>';
+window.flip=i=>{
+if(lock||opened.includes(i)||document.getElementById('m'+i).classList.contains('open'))return;
+let el=document.getElementById('m'+i);el.textContent=deck[i];el.classList.add('open');opened.push(i);
+if(opened.length===2){
+if(deck[opened[0]]===deck[opened[1]]){
+matched+=2;opened=[];if(matched===16)finish(15,'ذاكرة ممتازة!');
+}else{
+lock=true;let old=[...opened];timers.push(setTimeout(()=>{old.forEach(x=>{let e=document.getElementById('m'+x);if(e){e.textContent='?';e.classList.remove('open')}});opened=[];lock=false},700));
+}
+}
+};
+}
+function numberGame(a){
+let target=Math.floor(Math.random()*50)+1,tries=0,done=false;
+a.innerHTML='<p>اختر رقماً من 1 إلى 50.</p><input id="guess" type="number" min="1" max="50" placeholder="اكتب تخمينك"><button class="primary" onclick="guess()">تحقق</button><p id="hint"></p>';
+window.guess=()=>{
+if(done)return;let n=Number(document.getElementById('guess').value);
+if(!Number.isInteger(n)||n<1||n>50)return alert('أدخل رقماً من 1 إلى 50');
+tries++;let h=document.getElementById('hint');
+if(n===target){done=true;finish(Math.max(5,15-tries),'إجابة صحيحة بعد '+tries+' محاولة!')}
+else h.textContent=n<target?'الرقم أكبر ↑':'الرقم أصغر ↓';
+};
+}
+function reaction(a){
+let state=0,start=0;
+a.innerHTML='<p>اضغط ابدأ، وانتظر حتى يتحول اللون للأخضر ثم اضغط بسرعة.</p><button class="primary" id="react" style="width:100%;height:130px" onclick="react()">ابدأ</button>';
+window.react=()=>{
+let b=document.getElementById('react');
+if(state===0){state=1;b.textContent='انتظر...';b.style.background='#a34c48';let delay=1500+Math.random()*3000;timers.push(setTimeout(()=>{if(state===1){state=2;start=performance.now();b.textContent='اضغط الآن!';b.style.background='#159c72'}},delay))}
+else if(state===1){state=0;b.textContent='ضغطت مبكراً! حاول مجدداً';b.style.background=''}
+else{let t=Math.round(performance.now()-start);state=0;b.textContent=t+' ms — العب مجدداً';b.style.background='';if(t<800)finish(10,'سرعة رائعة: '+t+'ms');}
+};
+}
+function xo(a){
+let board=Array(9).fill(''),over=false;
+a.innerHTML='<p>أنت X والكمبيوتر O.</p><div class="memory-grid" style="grid-template-columns:repeat(3,75px)">'+board.map((v,i)=>`<button id="x${i}" onclick="moveX(${i})">${v}</button>`).join('')+'</div><button class="secondary" onclick="startGame(\'xo\')">إعادة اللعبة</button>';
+function winner(){
+for(let [x,y,z] of [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]])if(board[x]&&board[x]===board[y]&&board[y]===board[z])return board[x];
+return board.every(Boolean)?'draw':null;
+}
+window.moveX=i=>{
+if(over||board[i])return;board[i]='X';document.getElementById('x'+i).textContent='X';
+let w=winner();if(w){end(w);return}
+let free=board.map((v,j)=>v?null:j).filter(v=>v!==null);
+if(free.length){let j=free[Math.floor(Math.random()*free.length)];board[j]='O';document.getElementById('x'+j).textContent='O'}
+w=winner();if(w)end(w);
+};
+function end(w){over=true;document.getElementById('message').textContent=w==='X'?'فزت بالجولة!':w==='O'?'الكمبيوتر فاز!':'تعادل';if(w==='X')finish(10,'فوز رائع!')}
+}
+function colorGame(a){
+let colors=[['أحمر','#f05252'],['أزرق','#4789ff'],['أخضر','#37c78b'],['أصفر','#e8bc42'],['بنفسجي','#a16cff']];
+let target=colors[Math.floor(Math.random()*colors.length)],done=false;
+a.innerHTML='<p>اختر اللون المطلوب:</p><h2>'+target[0]+'</h2><div class="cards" style="grid-template-columns:repeat(3,80px)">'+colors.map((c,i)=>`<button style="background:${c[1]};height:75px;border-radius:14px" onclick="chooseColor(${i})"></button>`).join('')+'</div>';
+window.chooseColor=i=>{if(done)return;done=true;if(colors[i]===target)finish(10,'إجابة صحيحة!');else document.getElementById('message').textContent='محاولة غير صحيحة، جرب مجدداً.'};
+}
+renderCards();update();
+</script>
+</body>
+</html>
